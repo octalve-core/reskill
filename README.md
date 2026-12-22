@@ -83,3 +83,14 @@ Statuses: received, reviewed, contacted, closed. Private exports are saved into 
 - Mobile navigation is a native modal dialog with animated panel, focus management, Escape/scrim dismissal, scroll locking and reduced-motion support. It does not reflow page content.
 - https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ — accessible modal navigation behavior.
 - https://nextjs.org/docs/app/api-reference/components/image — local image optimization.
+
+## Updating partner logos
+
+Upload approved logos directly to `public/images/partners/`, commit to GitHub and deploy. Both the homepage and the Partnerships page discover the files during Next.js rendering/build; no component edits, database, Cloudinary or manual manifest are required. A Git-connected Vercel production deployment picks up the new contents on the next build. Removing a file removes the corresponding partner on the next deployment. Replacing a logo under the same filename changes its content-based cache key automatically. In local development, refresh the page after changing files (restart the dev server if a route is cached).
+
+- Accepted formats: PNG, WebP, JPG/JPEG, AVIF and SVG (case-insensitive). Only upload trusted, sanitised SVGs; the folder is public.
+- Use original, approved colour logos suitable for a white background. Transparent PNG/WebP is ideal; aim for a high-resolution asset under 300 KB with minimal surrounding whitespace.
+- Name files with each organisation's official name. Optional numeric prefixes determine display order: `01-JAC Group.png`, `02-Example Organisation.webp`. Prefixes and underscore/hyphen separators are removed from the accessible image names.
+- The section is hidden when the folder is empty. It shows two slots on mobile, three on tablets, and five on desktops; collections that fill a viewport slide in a continuous loop, smaller collections are centered without unnecessary duplication.
+- Visitors can pause/resume scrolling; hovering pauses it, offscreen scrolling is suspended, and reduced-motion preferences show all logos in a static wrapping grid.
+- Only add organisations that have approved public use of their logo and partnership representation. Do not place private documents or credentials in this public folder.

@@ -6,6 +6,7 @@ import { SubmissionForm } from "@/features/forms/components/submission-form";
 import { submissionsEnabled } from "@/lib/db";
 import { partnershipAreas } from "@/lib/programmes";
 import { site } from "@/lib/site";
+import { PartnerLogos } from "@/features/partners/components/partner-logos";
 import { Handshake, Check } from "lucide-react";
 export const metadata: Metadata = {
   title: "Partnerships",
@@ -21,6 +22,7 @@ export default function Partnerships() {
         description="Join institutions, businesses and development organisations in building pathways for inclusive workforce development."
         label="Partnerships"
       />
+      <PartnerLogos />
       <Container className="grid items-start gap-8 py-14 lg:grid-cols-[.9fr_1.1fr] lg:gap-12">
         <div>
           <div className="mb-6 rounded-2xl bg-cream p-6">

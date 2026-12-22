@@ -10,3 +10,10 @@
   --color-ink: #17241c;
   --font-sans: Arial, Helvetica, sans-serif;
 }
+
+/* The track is one viewport wide; its repeated sequence travels exactly one cycle. */
+@keyframes partner-marquee {
+  to {
+    transform: translateX(calc(-1 * var(--partner-count) * var(--partner-slot)));
+  }
+}

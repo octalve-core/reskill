@@ -1,7 +1,13 @@
 import type { NextConfig } from "next";
 const config: NextConfig = {
   poweredByHeader: false,
-  images: { formats: ["image/avif", "image/webp"] },
+  images: {
+    formats: ["image/avif", "image/webp"],
+    localPatterns: [
+      { pathname: "/images/partners/*" },
+      { pathname: "/images/**", search: "" },
+    ],
+  },
   async headers() {
     return [
       {
@@ -18,6 +24,16 @@ const config: NextConfig = {
             key: "Content-Security-Policy",
             value:
               "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
+          },
+        ],
+      },
+      {
+        source: "/images/partners/:path*",
+        headers: [
+          {
+            key: "Content-Security-Policy",
+            value:
+              "default-src 'none'; style-src 'unsafe-inline'; img-src 'self' data:; sandbox; frame-ancestors 'none'; base-uri 'none'; form-action 'none'; object-src 'none'",
           },
         ],
       },
