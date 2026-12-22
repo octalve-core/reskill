@@ -21,6 +21,7 @@ src/
     components/
       hero.tsx
       hero-visual.tsx        # independent, responsive orbit graphic
+      hero-artwork.tsx       # orbit / impact visual slideshow
       overview.tsx
       reskill.tsx
       course.tsx
@@ -94,3 +95,7 @@ Upload approved logos directly to `public/images/partners/`, commit to GitHub an
 - The section is hidden when the folder is empty. It shows two slots on mobile, three on tablets, and five on desktops; collections that fill a viewport slide in a continuous loop, smaller collections are centered without unnecessary duplication.
 - Visitors can pause/resume scrolling; hovering pauses it, offscreen scrolling is suspended, and reduced-motion preferences show all logos in a static wrapping grid.
 - Only add organisations that have approved public use of their logo and partnership representation. Do not place private documents or credentials in this public folder.
+
+## Home hero artwork
+
+The existing orbit illustration and `public/images/hero-impact.webp` rotate every seven seconds using the existing Motion dependency. The transparent WebP retains the source artwork's full 2240 × 2320 resolution; Next Image serves appropriately sized variants. The hero copy and CTA layout remain fixed. Hovering anywhere on the green hero banner, keyboard focus within it, offscreen artwork, and hidden browser tabs suspend rotation; the current transition is allowed to finish. Reduced-motion users see the static orbit. The second image must load successfully before rotation starts. The visual intentionally has no separate carousel controls or pagination indicators.

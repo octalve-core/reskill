@@ -7,12 +7,15 @@ import {
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import Link from "next/link";
-import { HeroVisual } from "./hero-visual";
+import { HeroArtwork } from "./hero-artwork";
 
 export function Hero() {
   return (
     <section aria-labelledby="hero-heading">
-      <div className="relative isolate overflow-hidden bg-brand text-white">
+      <div
+        data-home-hero-banner
+        className="relative isolate overflow-hidden bg-brand text-white"
+      >
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 -z-10 bg-linear-to-br from-forest/20 via-transparent to-white/5"
@@ -57,7 +60,7 @@ export function Hero() {
             </div>
           </div>
           <div className="w-full min-w-0 lg:justify-self-end">
-            <HeroVisual />
+            <HeroArtwork />
           </div>
         </Container>
       </div>
