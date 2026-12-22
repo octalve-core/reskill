@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { site } from "@/lib/site";
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function Privacy() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.privacy}
         title="Privacy notice"
         label="Privacy"
         description="How information submitted through this website is used."

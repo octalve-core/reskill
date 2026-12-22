@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { Catalogue } from "@/features/programmes/components/catalogue";
 export const metadata: Metadata = {
@@ -11,6 +12,7 @@ export default function Programmes() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.programmes}
         title="Skills for a changing world."
         description="Discover our planned training pathways, from digital foundations to emerging technologies and business skills."
         label="Programmes"

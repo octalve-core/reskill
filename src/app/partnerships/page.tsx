@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { SubmissionForm } from "@/features/forms/components/submission-form";
 import { submissionsEnabled } from "@/lib/db";
@@ -15,6 +16,7 @@ export default function Partnerships() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.partnerships}
         title="Real change takes partnership."
         description="Join institutions, businesses and development organisations in building pathways for inclusive workforce development."
         label="Partnerships"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Info } from "lucide-react";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { SubmissionForm } from "@/features/forms/components/submission-form";
 import { submissionsEnabled } from "@/lib/db";
@@ -21,6 +22,7 @@ export default async function Register({
   return (
     <>
       <PageIntro
+        image={pageHeroImages.register}
         title="Take the first step."
         description="Tell us about yourself and the skills you want to develop. We will use your interest to support programme planning and follow-up."
         label="Register interest"

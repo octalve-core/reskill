@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
 import { getProgramme, programmes } from "@/lib/programmes";
 import { PageIntro } from "@/components/ui/page-intro";
+import { programmeHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 type Props = { params: Promise<{ slug: string }> };
@@ -21,6 +22,7 @@ export default async function ProgrammeDetail({ params }: Props) {
   return (
     <>
       <PageIntro
+        image={programmeHeroImages[p.slug]}
         label="Programme"
         title={p.title}
         description={p.description}

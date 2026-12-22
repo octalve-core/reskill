@@ -1,24 +1,18 @@
 "use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUpRight, Menu, X } from "lucide-react";
-import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { Container } from "../ui/container";
 import { ButtonLink } from "../ui/button";
-const nav = [
-  { label: "Home", href: "/" },
-  { label: "About us", href: "/about" },
-  { label: "Programmes", href: "/programmes" },
-  { label: "Projects", href: "/projects" },
-  { label: "Partnerships", href: "/partnerships" },
-  { label: "Contact", href: "/contact" },
-];
+import { MobileNavigation } from "./mobile-navigation";
+import { navigation } from "./navigation";
+
 export function Header() {
-  const [open, setOpen] = useState(false);
   const path = usePathname();
   const active = (href: string) =>
-    href === "/" ? path === "/" : path.startsWith(href);
+    href === "/" ? path === "/" : path === href || path.startsWith(href + "/");
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white">
       <div className="bg-forest text-white">
@@ -33,14 +27,9 @@ export function Header() {
         </Container>
       </div>
       <Container className="flex h-[76px] items-center justify-between gap-5">
-        <Link
-          href="/"
-          aria-label="Re-Skill Nigeria home"
-          onClick={() => setOpen(false)}
-          className="shrink-0"
-        >
+        <Link href="/" aria-label="Re-Skill Nigeria home" className="shrink-0">
           <Image
-            priority
+            preload
             src="/images/logo.webp"
             width={125}
             height={84}
@@ -52,14 +41,14 @@ export function Header() {
           aria-label="Main navigation"
           className="hidden items-center gap-6 lg:flex"
         >
-          {nav.map((n) => (
+          {navigation.map((item) => (
             <Link
-              key={n.href}
-              href={n.href}
-              aria-current={active(n.href) ? "page" : undefined}
-              className={`border-b-2 py-2 text-[14px] font-semibold transition-colors hover:text-brand ${active(n.href) ? "border-brand text-brand" : "border-transparent text-stone-700"}`}
+              key={item.href}
+              href={item.href}
+              aria-current={active(item.href) ? "page" : undefined}
+              className={`border-b-2 py-2 text-[14px] font-semibold transition-colors hover:text-brand focus-visible:outline-2 focus-visible:outline-brand ${active(item.href) ? "border-brand text-brand" : "border-transparent text-stone-700"}`}
             >
-              {n.label}
+              {item.label}
             </Link>
           ))}
         </nav>
@@ -68,43 +57,8 @@ export function Header() {
             Register interest <ArrowUpRight size={16} />
           </ButtonLink>
         </div>
-        <button
-          type="button"
-          aria-label={open ? "Close navigation" : "Open navigation"}
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          onClick={() => setOpen(!open)}
-          className="rounded-lg border border-stone-200 p-3 text-forest lg:hidden"
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+        <MobileNavigation items={navigation} activePath={path} />
       </Container>
-      {open && (
-        <nav
-          id="mobile-nav"
-          aria-label="Mobile navigation"
-          className="border-t border-stone-100 bg-white lg:hidden"
-        >
-          <Container className="flex flex-col gap-1 pb-6 pt-3">
-            {nav.map((n) => (
-              <Link
-                key={n.href}
-                href={n.href}
-                onClick={() => setOpen(false)}
-                aria-current={active(n.href) ? "page" : undefined}
-                className={`rounded-lg px-4 py-3 font-medium ${active(n.href) ? "bg-cream text-brand" : "text-ink"}`}
-              >
-                {n.label}
-              </Link>
-            ))}
-            <div onClick={() => setOpen(false)} className="mt-2">
-              <ButtonLink href="/register" className="w-full">
-                Register interest <ArrowUpRight size={16} />
-              </ButtonLink>
-            </div>
-          </Container>
-        </nav>
-      )}
     </header>
   );
 }

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { ProjectPhase } from "@/features/home/components/projectphase";
 import { Impact } from "@/features/home/components/impact";
@@ -13,6 +14,7 @@ export default function Projects() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.projects}
         title="From vision to lasting impact."
         description="Our implementation plan lays the groundwork for a nationwide ecosystem of skills, opportunity and enterprise."
         label="Projects"

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Mail, Phone, ArrowUpRight } from "lucide-react";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { ButtonLink } from "@/components/ui/button";
 import { site } from "@/lib/site";
@@ -12,6 +13,7 @@ export default function Contact() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.contact}
         title="Let's hear from you."
         description="Contact our team for programme information, registration assistance or partnership enquiries."
         label="Contact"

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageIntro } from "@/components/ui/page-intro";
+import { pageHeroImages } from "@/lib/page-hero-images";
 import { Container } from "@/components/ui/container";
 import { Overview } from "@/features/home/components/overview";
 import { Reskill } from "@/features/home/components/reskill";
@@ -14,6 +15,7 @@ export default function About() {
   return (
     <>
       <PageIntro
+        image={pageHeroImages.about}
         label="About us"
         title="Building a skilled, productive Nigeria."
         description="A national workforce transformation initiative bridging education, employability, entrepreneurship and economic productivity."

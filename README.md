@@ -20,6 +20,7 @@ src/
     home.tsx                 # composes the sections, not their styling
     components/
       hero.tsx
+      hero-visual.tsx        # independent, responsive orbit graphic
       overview.tsx
       reskill.tsx
       course.tsx
@@ -64,7 +65,7 @@ Statuses: received, reviewed, contacted, closed. Private exports are saved into 
 - Executive proposal: national training targets, eight digital pathways, four implementation phases, foundation and strategic partner, contact details. Targets are not presented as achievements.
 - Registration is an expression of interest, not an admission offer; no dates, prices, certificates, endorsements or verified partners invented.
 - Suggested programme topics are indicative, pending curriculum approval.
-- Hero and overview photographs are AI-generated illustrations, not actual participant/event evidence. Replace with consented real images as available; Cloudinary can be added when real asset management is required.
+- Orbit assets, inner-page backgrounds and overview photographs are AI-generated illustrations, not actual participant/event evidence. Replace with consented real images as available; Cloudinary can be added when real asset management is required.
 - Octalve credited as developer; public partnership title/logo requires approval.
 - The privacy notice is a draft operational description that programme leadership must review before enabling collection. Confirm responsibilities, retention and service providers before launch.
 - Paystack, Cloudinary uploads, administrative shadcn UI, dashboards and automation are deliberately deferred.
@@ -74,3 +75,11 @@ Statuses: received, reviewed, contacted, closed. Private exports are saved into 
 - https://tailwindcss.com/docs/installation/framework-guides/nextjs — Tailwind v4 setup.
 - https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots — crawler metadata.
 - https://neon.com/docs/connect/connection-pooling — pooled app / direct migration connections.
+
+## Brand and hero architecture
+- The sole primary brand token is `--color-brand: #047823` in `src/app/globals.css`. Forest is a complementary dark tone, not a second primary.
+- The homepage hero composes `hero-visual.tsx` with four separately optimized local WebP satellites. Positions and animation are independent of the hero copy. The identity stays centrally dominant.
+- Each of the 15 inner-page heroes has its own local WebP background, mapped in `src/lib/page-hero-images.ts`. Change only the relevant mapping or file to replace a photograph. The shared PageIntro supplies responsive green overlay, title, breadcrumb and description; images are decorative, optimized with Next Image, and require no third-party image host.
+- Mobile navigation is a native modal dialog with animated panel, focus management, Escape/scrim dismissal, scroll locking and reduced-motion support. It does not reflow page content.
+- https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/ — accessible modal navigation behavior.
+- https://nextjs.org/docs/app/api-reference/components/image — local image optimization.
