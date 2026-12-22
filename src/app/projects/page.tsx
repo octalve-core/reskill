@@ -19,7 +19,7 @@ export default function Projects() {
         description="Our implementation plan lays the groundwork for a nationwide ecosystem of skills, opportunity and enterprise."
         label="Projects"
       />
-      <ProjectPhase />
+      <ProjectPhase showRoadmapLink={false} />
       <Impact />
       <Container className="py-14 sm:py-20">
         <h2 className="text-3xl font-bold text-forest">

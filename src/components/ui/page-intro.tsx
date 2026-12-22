@@ -26,9 +26,10 @@ export function PageIntro({
         preload
         className="-z-20 object-cover object-center"
       />
+      {/* Darker tint allows more of the photo through while keeping white copy readable. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-brand/90 lg:bg-transparent lg:bg-linear-to-r lg:from-brand/95 lg:via-brand/90 lg:via-70% lg:to-brand/58"
+        className="absolute inset-0 -z-10 bg-forest/65 lg:bg-transparent lg:bg-linear-to-r lg:from-forest/67 lg:via-forest/65 lg:via-80% lg:to-brand/40"
       />
       <Container className="relative py-13 sm:py-18 lg:py-22">
         <nav

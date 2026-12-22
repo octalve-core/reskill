@@ -22,10 +22,10 @@ const groups = [
       ["Privacy notice", "/privacy"],
     ],
   },
-];
+] as const;
 export function Footer() {
   return (
-    <footer className="bg-forest text-white">
+    <footer className="bg-black text-white [&_a:focus-visible]:outline-2 [&_a:focus-visible]:outline-offset-4 [&_a:focus-visible]:outline-lime">
       <Container className="grid grid-cols-2 gap-x-6 gap-y-9 py-12 lg:grid-cols-[1.3fr_.8fr_.8fr_1.2fr] lg:gap-10 lg:py-14">
         <div className="col-span-2 lg:col-span-1">
           <Link href="/" className="inline-flex rounded-lg bg-white p-2">
@@ -52,7 +52,7 @@ export function Footer() {
               {g.links.map(([name, href]) => (
                 <li key={href}>
                   <Link
-                    href={href!}
+                    href={href}
                     className="text-sm text-white/75 hover:text-lime hover:underline"
                   >
                     {name}
@@ -66,10 +66,10 @@ export function Footer() {
           <h2 className="mb-5 font-semibold">Contact</h2>
           <a
             href={`mailto:${site.email}`}
-            className="flex gap-2 break-all text-sm text-white/75 hover:text-lime"
+            className="flex min-w-0 gap-2 text-sm text-white/75 hover:text-lime"
           >
             <Mail size={17} className="shrink-0 text-lime" />
-            {site.email}
+            <span className="min-w-0 wrap-anywhere">{site.email}</span>
           </a>
           <a
             href="tel:+2348082002997"
@@ -97,9 +97,15 @@ export function Footer() {
           <span>
             © {new Date().getFullYear()} Re-Skill Nigeria. All rights reserved.
           </span>
-          <a href="https://octalve.com" className="hover:text-lime">
-            Developed by Octalve
-          </a>
+          <span>
+            Developed by{" "}
+            <a
+              href="https://octalve.com"
+              className="font-semibold text-lime transition-colors hover:text-white hover:underline"
+            >
+              Octalve Holding
+            </a>
+          </span>
         </Container>
       </div>
     </footer>
