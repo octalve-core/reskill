@@ -1,3 +1,76 @@
-# Re-Skill Nigeria
+# Re-Skill Nigeria — Octalve
 
-Public website and programme registration platform by Octalve.
+A responsive public website, expression-of-interest registration, partnership enquiries and lightweight programme registration management. Built with Next.js App Router, strict TypeScript, Tailwind CSS 4, Motion, Lucide, shadcn-compatible component conventions and PostgreSQL on Neon. No beneficiary portal, dashboard, payments or automated emails in this phase.
+
+## Local development
+Requires Node.js 24 and pnpm 11.25.0.
+```bash
+pnpm install --frozen-lockfile
+pnpm dev
+pnpm check
+```
+
+## Independent sections
+```
+src/
+  app/                       # routes, SEO files, API handlers, minimal global CSS
+  components/layout/         # header, footer
+  components/ui/             # shared UI primitives
+  features/home/
+    home.tsx                 # composes the sections, not their styling
+    components/
+      hero.tsx
+      overview.tsx
+      reskill.tsx
+      course.tsx
+      impact.tsx
+      projectphase.tsx
+      partner.tsx
+      cta.tsx
+  features/programmes/       # searchable programme catalogue and cards
+  features/forms/            # independent registration/enquiry form
+  lib/                       # typed content, server validation and persistence
+public/images/               # supplied brand asset and illustrative images
+db/                          # version-controlled SQL migrations
+scripts/                     # migrate, summarize, export and update statuses
+```
+## Deploy on Vercel
+1. Import `octalve-core/reskill` with production branch `main`. Next.js preset, root directory repository root, Node.js 24. The Frankfurt runtime region aligns with the dedicated Neon region.
+2. Copy `.env.example` to `.env.local` for local development. Use the Neon direct owner connection for `DATABASE_URL_UNPOOLED` **locally only** and the pooled restricted app-role connection as Vercel's server-only `DATABASE_URL`. Never commit secrets or production exports.
+3. The dedicated Neon project below has already had migration 001 applied to production and preview. For a new database run `pnpm db:migrate` and apply `db/app_role_permissions.sql` after creating a dedicated role (test migrations on an isolated branch first).
+4. In Vercel set `NEXT_PUBLIC_SITE_URL` to the confirmed final HTTPS URL. Set `FORM_RATE_LIMIT_SECRET` to a unique random 32+ character string. Verify the approved privacy notice, operational owner, retention policy and registration eligibility. Set `REGISTRATION_ENABLED=true` only when approved. Redeploy. If unset/false, public content works and forms explicitly indicate submissions are unavailable.
+5. Test both forms on a preview deployment connected to an isolated test branch before opening public registration. Confirm a record is stored, duplicate protection works and error messaging is clear. No private data is sent to GitHub.
+
+## Provisioned Neon project
+- Project: Reskill Nigeria (Octalve Vault organization), ID `lingering-wind-40623345`, PostgreSQL 17, Frankfurt.
+- Production branch: `production`, database: `reskill`. Migration 001 applied; zero registrations/enquiries at setup.
+- Separate branch: `preview` for validation (contains synthetic QA records; never use its data in production).
+- Runtime login: `reskill_app` on each branch. In the Neon console's Connect dialog choose the intended branch, database reskill, role reskill_app, and pooled connection. Store the returned connection string only in Vercel's environment variable settings. Keep the owner connection for migrations and private local management, not the web runtime.
+- The role is narrowed using `db/app_role_permissions.sql` to insert records, check duplicate keys and maintain rate limits. It cannot read beneficiary names/messages, delete applications, or change application status.
+
+## Registration operations (no dashboard)
+Use an authorised local machine with the direct admin connection in `.env.local`.
+```bash
+pnpm registrations summary registrations
+pnpm registrations summary partnerships
+pnpm registrations export registrations received
+pnpm registrations export partnerships
+pnpm registrations status registrations <record-uuid> contacted
+pnpm registrations prune-limits
+```
+Statuses: received, reviewed, contacted, closed. Private exports are saved into gitignored `exports/`; protect and delete exports when no longer needed. Run pruning periodically. No public records API, account system, dashboard or analytics. For production consider Vercel Firewall rate limiting or CAPTCHA in addition to the built-in per-client quota and honeypot.
+
+## Content and decisions
+- Executive proposal: national training targets, eight digital pathways, four implementation phases, foundation and strategic partner, contact details. Targets are not presented as achievements.
+- Registration is an expression of interest, not an admission offer; no dates, prices, certificates, endorsements or verified partners invented.
+- Suggested programme topics are indicative, pending curriculum approval.
+- Hero and overview photographs are AI-generated illustrations, not actual participant/event evidence. Replace with consented real images as available; Cloudinary can be added when real asset management is required.
+- Octalve credited as developer; public partnership title/logo requires approval.
+- The privacy notice is a draft operational description that programme leadership must review before enabling collection. Confirm responsibilities, retention and service providers before launch.
+- Paystack, Cloudinary uploads, administrative shadcn UI, dashboards and automation are deliberately deferred.
+
+## References
+- https://3mtt.nitda.gov.ng/ — separate beneficiary/provider pathways and visible skills.
+- https://tailwindcss.com/docs/installation/framework-guides/nextjs — Tailwind v4 setup.
+- https://nextjs.org/docs/app/api-reference/file-conventions/metadata/robots — crawler metadata.
+- https://neon.com/docs/connect/connection-pooling — pooled app / direct migration connections.

@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand: #12663b;
+  --color-forest: #092d21;
+  --color-leaf: #167746;
+  --color-lime: #d9ee8d;
+  --color-sun: #ffad38;
+  --color-cream: #f6f7f1;
+  --color-ink: #17241c;
+  --font-sans: Arial, Helvetica, sans-serif;
+}
